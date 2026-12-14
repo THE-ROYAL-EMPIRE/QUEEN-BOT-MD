@@ -29,16 +29,16 @@ registerCommand(
 
     const text =
 (settings.aliveText ||
-`At your command, My Lord. 👑🦁 I am online and ready.
+`Hey beautiful souls, your Queen is online and glowing. 🩷🎀
 
-⚡ Version: ${config.VERSION}
-🌐 Mode: ${settings.mode}
+💗 Version: ${config.VERSION}
+🎀 Mode: ${settings.mode}
 
-🍓 Auto Status View: ${settings.autoViewStatus ? "ON" : "OFF"}
-🦾 Auto Status React: ${settings.autoReactStatus ? "ON" : "OFF"}
-🎭 Status Emoji: ${settings.statusEmoji}
+🌸 Auto Status View: ${settings.autoViewStatus ? "ON" : "OFF"}
+💞 Auto Status React: ${settings.autoReactStatus ? "ON" : "OFF"}
+🩷 Status Emoji: ${settings.statusEmoji}
 
-> “A king leads with honor, and protects with strength.” ⚔️`)
+> “Sweet words, pretty vibes, and firm rules. Respect is always queen-worthy.” 💕🌸`)
 
     if (settings.aliveImage) {
       await sock.sendMessage(
