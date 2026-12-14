@@ -275,12 +275,12 @@ export async function handleGroupStatusProtection(sock, message) {
   saveSettings(settings);
   const mention = "@" + normalizeNumber(sender);
   const lines = [
-    "🛡️ Group Status Protection",
-    mention + ": Only group admins are allowed to post Group Status updates.",
-    "🗑️ Group Status post " + (revoked ? "was revoked for everyone." : "could not be revoked. Make KING BOT a group admin and ensure Group Status support is active."),
+    "🚨 𝐐𝐔𝐄𝐄𝐍'𝐒 𝐆𝐑𝐎𝐔𝐏 𝐑𝐔𝐋𝐄𝐒 🚨",
+    mention + ": Only admins may post Group Status updates. Don't test my patience.",
+    "🗑️ Group Status post " + (revoked ? "was revoked for everyone." : "could not be revoked. Make QUEEN BOT a group admin and ensure Group Status support is active."),
     "⚠️ Warning: " + count + "/" + limit
   ];
-  if (count >= limit) lines.push(kicked ? "⛔ You have been removed from the group for repeated Group Status posting." : "⛔ Kick failed. KING BOT must be a group admin.");
+  if (count >= limit) lines.push(kicked ? "⛔ You have been removed from the group for repeated Group Status posting." : "⛔ Kick failed. QUEEN BOT must be a group admin.");
   await sock.sendMessage(groupJid, { text: lines.join("\n"), mentions: [sender] });
   return true;
 }
@@ -312,12 +312,12 @@ export async function handleGroupProtection(sock, message) {
   saveSettings(settings);
   const mention = "@" + normalizeNumber(sender);
   const lines = [
-    "🛡️ Royal Empire Protection",
-    mention + ": Please stop " + description + ".",
-    "🗑️ Message " + (deleted ? "removed." : "could not be removed; make KING BOT a group admin.") ,
+    "🚨 𝐐𝐔𝐄𝐄𝐍'𝐒 𝐑𝐔𝐋𝐄𝐒 • 𝐁𝐄𝐇𝐀𝐕𝐄 🚨",
+    mention + ": Darling, stop " + description + ".",
+    "🗑️ Message " + (deleted ? "removed." : "could not be removed; make QUEEN BOT a group admin.") ,
     "⚠️ Warning: " + count + "/" + (Math.max(1, Number(policy.warnings) || 3))
   ];
-  if (count >= Math.max(1, Number(policy.warnings) || 3)) lines.push(kicked ? "⛔ You have been removed from the group after repeated violations." : "⛔ Removal failed. KING BOT must be a group admin.");
+  if (count >= Math.max(1, Number(policy.warnings) || 3)) lines.push(kicked ? "⛔ You have been removed from the group after repeated violations." : "⛔ Removal failed. QUEEN BOT must be a group admin.");
   await sock.sendMessage(jid, { text: lines.join("\n"), mentions: [sender] });
   return true;
 }
@@ -340,7 +340,7 @@ export async function handleGroupAdminEvent(sock, update) {
   const key = action === "promote" ? "antipromote" : "antidemote";
   if (!settings.groupProtection?.[jid]?.[key]) return;
   const names = (update.participants || []).map(x => "@" + normalizeNumber(x)).join(" ");
-  await sock.sendMessage(jid, { text: "🛡️ Royal Empire Protection\n" + (action === "promote" ? "Promotion" : "Demotion") + " event detected: " + names, mentions: update.participants || [] });
+  await sock.sendMessage(jid, { text: "🚨 𝐐𝐔𝐄𝐄𝐍'𝐒 𝐑𝐔𝐋𝐄𝐒 • 𝐁𝐄𝐇𝐀𝐕𝐄 🚨\n" + (action === "promote" ? "Promotion" : "Demotion") + " event detected: " + names, mentions: update.participants || [] });
 }
 
 export async function runGroupSchedules(sock, isGroupAllowed = async () => true) {
