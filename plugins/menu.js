@@ -3,15 +3,15 @@ import { settings, saveSettings } from "../lib/database.js";
 import { config } from "../config.js";
 
 const FULL_MENU = String.raw`𓉳
-𝐓𝐇𝐄 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 {{ʙᴏᴛɴᴀᴍᴇ}} 🦁⚔️
+୨ৎ 𝐓𝐇𝐄 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 {{ʙᴏᴛɴᴀᴍᴇ}} 🎀🩷
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-╭━━━〔 ♛ 𝐁𝐎𝐓 𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 ☠️〕━━━╮
+╭━━━〔 ♛ 𝐁𝐎𝐓 𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 🌸〕━━━╮
 ┃
 ┃ ♛ 𝐕𝐄𝐑𝐒𝐈𝐎𝐍   »  {{ᴠᴇʀꜱɪᴏɴ}}
-┃ ♛ 𝐑𝐎𝐘𝐀𝐋 𝐎𝐖𝐍𝐄𝐑 » 𝐌𝐘 𝐋𝐎𝐑𝐃 👑
+┃ ♛ 𝐑𝐎𝐘𝐀𝐋 𝐎𝐖𝐍𝐄𝐑 » 𝐐𝐔𝐄𝐄𝐍'𝐒 𝐂𝐎𝐔𝐑𝐓 🎀
 ┃ ♛ 𝐔𝐒𝐄𝐑      »  {{ʙᴏᴛɴᴀᴍᴇ}} 
-┃ ♛ 𝐁𝐎𝐓       »  ᴋɪɴɢ ʙᴏᴛ 🦁
+┃ ♛ 𝐁𝐎𝐓       »  ǫᴜᴇᴇɴ ʙᴏᴛ 🦁
 ┃ ♛ 𝐑𝐔𝐍𝐓𝐈𝐌𝐄   »  {{ʀᴜɴᴛɪᴍᴇ}}
 ┃ ♛ 𝐌𝐎𝐃𝐄      »  {{ᴍᴏᴅᴇ}}
 ┃ ♛ 𝐏𝐑𝐄𝐅𝐈𝐗    »  {{ᴘʀᴇꜰɪx}}
@@ -19,13 +19,13 @@ const FULL_MENU = String.raw`𓉳
 ┃ ♛ 𝐇𝐎𝐒𝐓      »  {{ʜᴏꜱᴛ}}
 ┃ ♛ 𝐏𝐋𝐀𝐓𝐅𝐎𝐑𝐌  »  {{ᴘʟᴀᴛꜰᴏʀᴍ}}
 ┃
-┃ ♛ 𝐊𝐈𝐍𝐆 𝐁𝐎𝐓 • 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 🦁
+┃ ♛ 𝐐𝐔𝐄𝐄𝐍 𝐁𝐎𝐓 • 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 🦁
 
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━╯
 
-👑⚔️ 𝐊𝐈𝐍𝐆 𝐁𝐎𝐓 • 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐀𝐑𝐂𝐇𝐈𝐕𝐄 ⚔️👑
+🎀💕 𝐐𝐔𝐄𝐄𝐍 𝐁𝐎𝐓 • 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐀𝐑𝐂𝐇𝐈𝐕𝐄 ⚔️👑
 
-ᴘᴏᴡᴇʀ • ᴄᴏɴᴛʀᴏʟ • ɪɴᴛᴇʟʟɪɢᴇɴᴄᴇ
+ʟᴏᴠᴇ • ᴘɪɴᴋ ᴠɪʙᴇs • ǫᴜᴇᴇɴ ᴇɴᴇʀɢʏ
 
 ╭━━〔 ♛ 𝐌𝐄𝐃𝐈𝐀 🧳〕━━╮
 ┃ ♛ .sticker
@@ -59,14 +59,14 @@ const FULL_MENU = String.raw`𓉳
 ┃ ♛ .volvideo
 ╰━━━━━━━━━━━━━━━━━━╯
 
-╭━━〔 ♛ 𝐒𝐓𝐈𝐂𝐊𝐄𝐑 𝐓𝐎𝐎𝐋𝐒 🛸〕━━╮
+╭━━〔 ♛ 𝐒𝐓𝐈𝐂𝐊𝐄𝐑 𝐓𝐎𝐎𝐋𝐒 🦋〕━━╮
 ┃ ♛ .stickerinfo
 ┃ ♛ .txtsticker
 ┃ ♛ .tgsticker
 ┃ ♛ .album
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
-╭━━〔 ♛ 𝐎𝐖𝐍𝐄𝐑 🪦〕━━╮
+╭━━〔 ♛ 𝐎𝐖𝐍𝐄𝐑 💗〕━━╮
 ┃ ♛ .owner
 ┃ ♛ .ping
 ┃ ♛ .runtime
@@ -114,7 +114,7 @@ const FULL_MENU = String.raw`𓉳
 ┃ ♛ .mbsearch
 ╰━━━━━━━━━━━━━━━━━━╯
 
-╭━━〔 ♛ 𝐒𝐄𝐓𝐓𝐈𝐍𝐆𝐒 🧑‍🔧〕━━╮
+╭━━〔 ♛ 𝐒𝐄𝐓𝐓𝐈𝐍𝐆𝐒 🪞〕━━╮
 ┃ ♛ .setprefix
 ┃ ♛ .public
 ┃ ♛ .private
@@ -196,7 +196,7 @@ const FULL_MENU = String.raw`𓉳
 ┃ ♛ .contact
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━╯
 
-╭━━〔 ♛ 𝐏𝐑𝐎𝐓𝐄𝐂𝐓𝐈𝐎𝐍 ⚓ 〕━━╮
+╭━━〔 ♛ 𝐏𝐑𝐎𝐓𝐄𝐂𝐓𝐈𝐎𝐍 💞 〕━━╮
 ┃ ♛ .antilink
 ┃ ♛ .antifwd
 ┃ ♛ .antibot
@@ -527,7 +527,7 @@ const FULL_MENU = String.raw`𓉳
 ┃ ♛ .vaporwave
 ╰━━━━━━━━━━━━━━━━━━╯
 
-╭━━〔 ♛ 𝐃𝐎𝐖𝐍𝐋𝐎𝐀𝐃 🫅〕━━╮
+╭━━〔 ♛ 𝐃𝐎𝐖𝐍𝐋𝐎𝐀𝐃 👒〕━━╮
 ┃ ♛ .play
 ┃ ♛ .song
 ┃ ♛ .sing
@@ -673,12 +673,12 @@ const FULL_MENU = String.raw`𓉳
 ╰━━━━━━━━━━━━━━━━━━╯
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
-♛ 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘
-ᴋɪɴɢ ʙᴏᴛ • 𝐑𝐎𝐘𝐀𝐋 🦁
+♛ 𝐌𝐀𝐃𝐄 𝐖𝐈𝐓𝐇 𝐋𝐎𝐕𝐄
+ǫᴜᴇᴇɴ ʙᴏᴛ • 𝐑𝐎𝐘𝐀𝐋 🦁
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-▶ ᴛʏᴘᴇ {{ᴘʀᴇꜰɪx}}ᴍᴇɴᴜ2 ғᴏʀ ᴀ ꜱʜᴏʀᴛᴇʀ ᴍᴇɴᴜ
-> “ᴀ ᴋɪɴɢ'ꜱ ꜱᴛʀᴇɴɢᴛʜ ɪꜱ ᴍᴇᴀꜱᴜʀᴇᴅ ʙʏ ʜɪꜱ ʜᴏɴᴏʀ.” ⚔️🦁`;
+▶ ᴛʏᴘᴇ {{ᴘʀᴇꜰɪx}}ᴍᴇɴᴜ2 ғᴏʀ ᴀ ᴄᴜᴛᴇ ǫᴜɪᴄᴋ ᴍᴇɴᴜ
+> “ᴀ ᴋɪɴɢ'ꜱ ꜱᴛʀᴇɴɢᴛʜ ɪꜱ ᴍᴇᴀꜱᴜʀᴇᴅ ʙʏ ʜɪꜱ ʜᴏɴᴏʀ.” 💕🌸`;
 
 function styleCommandList(text) {
   const styled = value => Array.from(String(value)).map(char => {
@@ -719,14 +719,14 @@ function menuText(message, sock) {
 
   const lines = [
     "𓉳",
-    `𝐓𝐇𝐄 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 ${settings.botName || config.BOT_NAME || "KING BOT"} 🦁⚔️`,
+    `୨ৎ 𝐓𝐇𝐄 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 ${settings.botName || config.BOT_NAME || "QUEEN BOT"} 🎀🩷`,
     "━━━━━━━━━━━━━━━━━━━━━━━━━━",
     "",
-    "╭━━━〔 ♛ 𝐁𝐎𝐓 𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 ☠️〕━━━╮",
+    "╭━━━〔 ♛ 𝐁𝐎𝐓 𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 🌸〕━━━╮",
     "┃",
     `┃ ♛ 𝐕𝐄𝐑𝐒𝐈𝐎𝐍   » ${config.VERSION || "3.0.0"}`,
-    "┃ ♛ 𝐑𝐎𝐘𝐀𝐋 𝐎𝐖𝐍𝐄𝐑 » 𝐌𝐘 𝐋𝐎𝐑𝐃 👑",
-    `┃ ♛ 𝐔𝐒𝐄𝐑      » ${settings.botName || config.BOT_NAME || "KING BOT"}`,
+    "┃ ♛ 𝐑𝐎𝐘𝐀𝐋 𝐎𝐖𝐍𝐄𝐑 » 𝐐𝐔𝐄𝐄𝐍'𝐒 𝐂𝐎𝐔𝐑𝐓 🎀",
+    `┃ ♛ 𝐔𝐒𝐄𝐑      » ${settings.botName || config.BOT_NAME || "QUEEN BOT"}`,
     `┃ ♛ 𝐁𝐎𝐓       » ${botNumber}`,
     `┃ ♛ 𝐑𝐔𝐍𝐓𝐈𝐌𝐄   » ${runtime()}`,
     `┃ ♛ 𝐌𝐎𝐃𝐄      » ${String(settings.mode || config.MODE || "public").toUpperCase()}`,
@@ -735,13 +735,13 @@ function menuText(message, sock) {
     `┃ ♛ 𝐇𝐎𝐒𝐓      » ${host}`,
     `┃ ♛ 𝐏𝐋𝐀𝐓𝐅𝐎𝐑𝐌  » ${process.platform === "linux" ? "Linux" : process.platform}`,
     "┃",
-    "┃ ♛ 𝐊𝐈𝐍𝐆 𝐁𝐎𝐓 • 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 🦁",
+    "┃ ♛ 𝐐𝐔𝐄𝐄𝐍 𝐁𝐎𝐓 • 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 🦁",
     "",
     "╰━━━━━━━━━━━━━━━━━━━━━━━━━━╯",
     "",
-    "👑⚔️ 𝐊𝐈𝐍𝐆 𝐁𝐎𝐓 • 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐀𝐑𝐂𝐇𝐈𝐕𝐄 ⚔️👑",
+    "🎀💕 𝐐𝐔𝐄𝐄𝐍 𝐁𝐎𝐓 • 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐀𝐑𝐂𝐇𝐈𝐕𝐄 ⚔️👑",
     "",
-    "ᴘᴏᴡᴇʀ • ᴄᴏɴᴛʀᴏʟ • ɪɴᴛᴇʟʟɪɢᴇɴᴄᴇ",
+    "ʟᴏᴠᴇ • ᴘɪɴᴋ ᴠɪʙᴇs • ǫᴜᴇᴇɴ ᴇɴᴇʀɢʏ",
     ""
   ];
 
@@ -763,18 +763,18 @@ function menuText(message, sock) {
 
   lines.push(
     "━━━━━━━━━━━━━━━━━━━━━━━━━━",
-    "♛ 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘",
-    "ᴋɪɴɢ ʙᴏᴛ • 𝐑𝐎𝐘𝐀𝐋 🦁",
+    "♛ 𝐌𝐀𝐃𝐄 𝐖𝐈𝐓𝐇 𝐋𝐎𝐕𝐄",
+    "ǫᴜᴇᴇɴ ʙᴏᴛ • 𝐑𝐎𝐘𝐀𝐋 🦁",
     "━━━━━━━━━━━━━━━━━━━━━━━━━━",
     "",
     `▶ ᴛʏᴘᴇ ${prefix}menu2 ғᴏʀ ᴀ ꜱʜᴏʀᴛᴇʀ ᴍᴇɴᴜ`,
-    "❝ ᴀ ᴋɪɴɢ'ꜱ ꜱᴛʀᴇɴɢᴛʜ ɪꜱ ᴍᴇᴀꜱᴜʀᴇᴅ ʙʏ ʜɪꜱ ʜᴏɴᴏʀ. ❞ ⚔️🦁"
+    "❝ ᴀ ᴋɪɴɢ'ꜱ ꜱᴛʀᴇɴɢᴛʜ ɪꜱ ᴍᴇᴀꜱᴜʀᴇᴅ ʙʏ ʜɪꜱ ʜᴏɴᴏʀ. ❞ 💕🌸"
   );
 
   const compactMenu = lines.join("\\n")
     .replace(/[╭╮╰╯┃┏┓┗┛━─]/g, "")
     .replace(/\\n{3,}/g, "\\n\\n")
-    .replace(/𝐓𝐇𝐄 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄/g, "ᴛʜᴇ ʀᴏʏᴀʟ ᴇᴍᴘɪʀᴇ")
+    .replace(/୨ৎ 𝐓𝐇𝐄 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄/g, "ᴛʜᴇ ʀᴏʏᴀʟ ᴇᴍᴘɪʀᴇ")
     .replace(/𝐁𝐎𝐓 𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍/g, "ʙᴏᴛ ɪɴғᴏ")
     .replace(/𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐀𝐑𝐂𝐇𝐈𝐕𝐄/g, "ᴄᴏᴍᴍᴀɴᴅ ᴀʀᴄʜɪᴠᴇ")
     .replace(/𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐒/g, "ᴄᴏᴍᴍᴀɴᴅs")
@@ -811,7 +811,7 @@ registerCommand({
   description: "Show a shorter {{BOTNAME}} menu"
 }, async ({ sock, message }) => {
   const prefix = settings.prefix || config.PREFIX || ".";
-  const shortMenu = `♛ 🦁 𝑲𝑰𝑵𝑮 𝑩𝑶𝑻 — 𝑹𝑶𝒀𝑨𝑳 𝑸𝑼𝑰𝑪𝑲 𝑴𝑬𝑵𝑼
+  const shortMenu = `୨ৎ 🎀 𝑸𝑼𝑬𝑬𝑵 𝑩𝑶𝑻 — 𝑷𝑰𝑵𝑲 𝑹𝑶𝒀𝑨𝑳 𝑴𝑬𝑵𝑼
 
 ♛ 𝐁𝐎𝐓
 ┃ \${prefix}menu
@@ -849,8 +849,8 @@ registerCommand({
 ┃ \${prefix}imagine
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
-⚔️ 𝑹𝒐𝒚𝒂𝒍 𝑶𝒘𝒏𝒆𝒓: 𝑴𝒚 𝑳𝒐𝒓𝒅 👑`;
-  await sendMenu(sock, message, shortMenu.replace(/\{\{BOTNAME\}\}/g, settings.botName || config.BOT_NAME || "KING BOT"));
+💕 𝑹𝒐𝒚𝒂𝒍 𝑸𝒖𝒆𝒆𝒏 • 𝑳𝒐𝒗𝒆 & 𝑹𝒖𝒍𝒆𝒔 🎀`;
+  await sendMenu(sock, message, shortMenu.replace(/\{\{BOTNAME\}\}/g, settings.botName || config.BOT_NAME || "QUEEN BOT"));
 });
 
 registerCommand({
