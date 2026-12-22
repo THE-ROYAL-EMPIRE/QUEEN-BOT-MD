@@ -8,6 +8,8 @@ import {
   config
 } from "../../config.js";
 
+import { sendSavedImage } from "../../lib/queen-images.js";
+
 import {
   settings
 } from "../../lib/database.js";
@@ -37,14 +39,7 @@ registerCommand(
 ❝ ᵃ ᵠᵘᵉᵉⁿ ᵐᵒᵛᵉˢ ʷⁱᵗʰ ᵍʳᵃᶜᵉ. ❞ 🌹`)
 
     if (settings.aliveImage) {
-      await sock.sendMessage(
-        message.key.remoteJid,
-        {
-          image: { url: settings.aliveImage },
-          caption: text
-        },
-        { quoted: message }
-      );
+      await sendSavedImage(sock, message.key.remoteJid, settings.aliveImage, text, message);
     } else {
       await reply(
         sock,
