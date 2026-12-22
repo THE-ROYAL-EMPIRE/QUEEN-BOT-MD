@@ -144,7 +144,7 @@ registerCommand(
       sock,
       message,
 
-`♛ 🦁 *KING BOT*
+`♛ 🦁 *QUEEN BOT*
 
 ⚡ Version: ${config.VERSION}
 🟢 Status: Online
@@ -161,7 +161,7 @@ registerCommand(
   {
     name: "version",
     category: "general",
-    description: "Show King Bot version"
+    description: "Show Queen Bot version"
   },
 
   async ({
@@ -172,7 +172,7 @@ registerCommand(
     await reply(
       sock,
       message,
-      `♛ King Bot 🦁 v${config.VERSION}`
+      `♛ Queen Bot 🦁 v${config.VERSION}`
     );
   }
 );
@@ -368,7 +368,7 @@ registerCommand(
       sock,
       message,
 
-`📊 *KING BOT • ROYAL STATS*
+`📊 *QUEEN BOT • ROYAL STATS*
 
 🧩 Commands: ${getCommands().length}
 ⏱️ Uptime: ${Math.floor(process.uptime())} sec
