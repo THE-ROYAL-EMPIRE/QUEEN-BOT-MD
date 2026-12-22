@@ -23,11 +23,7 @@ registerCommand(
     const start =
       Date.now();
 
-    await reply(
-      sock,
-      message,
-      "🏓 Testing..."
-    );
+
 
     const speed =
       Date.now() - start;
