@@ -143,7 +143,7 @@ registerCommand(
     await reply(
       sock,
       message,
-      "🌍 KING BOT is now PUBLIC."
+      "🌍 QUEEN BOT is now PUBLIC."
     );
   }
 );
@@ -171,7 +171,7 @@ registerCommand(
     await reply(
       sock,
       message,
-      "🔐 KING BOT is now PRIVATE."
+      "🔐 QUEEN BOT is now PRIVATE."
     );
   }
 );
@@ -235,7 +235,7 @@ registerCommand(
   },
   async ({ sock, message, args }) => {
     const name = args.join(" ").trim();
-    if (!name) return reply(sock, message, "Usage: .setname KING BOT");
+    if (!name) return reply(sock, message, "Usage: .setname QUEEN BOT");
     settings.botName = name;
     config.BOT_NAME = name;
     save();
@@ -550,7 +550,7 @@ registerCommand(
       sock,
       message,
 
-`⚙️ *KING BOT SETTINGS*
+`⚙️ *QUEEN BOT SETTINGS*
 
 Mode: ${settings.mode}
 Prefix: ${settings.prefix || config.PREFIX}
@@ -611,7 +611,7 @@ registerCommand(
     await reply(
       sock,
       message,
-      "🔄 Restarting KING BOT..."
+      "🔄 Restarting QUEEN BOT..."
     );
 
 
