@@ -566,7 +566,7 @@ async function handleCommand(
     return reply(
       sock,
       message,
-      "❌ Make KING BOT an admin first."
+      "❌ Make QUEEN BOT an admin first."
     );
   }
 
@@ -579,8 +579,8 @@ async function handleCommand(
   try {
 
     // Give every command a branded socket so direct text replies and
-    // media captions use the same King Bot frame as the reply() helper.
-    // The socket-level sendMessage wrapper above applies the King Bot frame once.
+    // media captions use the same Queen Bot frame as the reply() helper.
+    // The socket-level sendMessage wrapper above applies the Queen Bot frame once.
     // Do not format again here or command replies will show duplicate boxes.
     const commandSock = new Proxy(sock, {
       get(target, property) {
@@ -653,10 +653,10 @@ async function handleCommand(
 
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   START KING BOT
+   START QUEEN BOT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-async function startKINGBOT() {
+async function startQUEENBOT() {
 
   console.log("");
   console.log(
@@ -788,7 +788,7 @@ async function startKINGBOT() {
         try {
           await sock.rejectCall(call.id, call.from);
           await sock.sendMessage(call.from, {
-            text: "📵 King Bot does not accept WhatsApp calls. Please send a message instead."
+            text: "📵 Queen Bot does not accept WhatsApp calls. Please send a message instead."
           });
         } catch (error) {
           console.log("⚠️ Could not reject call:", error?.message || error);
@@ -816,7 +816,7 @@ async function startKINGBOT() {
           .replace(/\\{user\\}/gi, "@" + number)
           .replace(/\\{group\\}/gi, groupName);
         await sock.sendMessage(update.id, {
-          text: formatKingBotText(rendered),
+          text: rendered,
           mentions: [participant]
         });
       }
@@ -886,7 +886,7 @@ async function startKINGBOT() {
                 const number = remoteJid.split("@")[0].replace(/[^0-9]/g, "");
                 settings.bulkOptIns = (settings.bulkOptIns || []).filter(value => value !== number);
                 saveSettings(settings);
-                await sock.sendMessage(remoteJid, { text: "You have been opted out of King Bot bulk messages. No further bulk messages will be sent to this number." });
+                await sock.sendMessage(remoteJid, { text: "You have been opted out of Queen Bot bulk messages. No further bulk messages will be sent to this number." });
               }
             }
           } catch (error) { console.log("History incoming log error:", error?.message || error); }
@@ -999,7 +999,7 @@ async function startKINGBOT() {
 
         console.log("");
         console.log(
-          "✅ KING BOT MD CONNECTED"
+          "✅ QUEEN BOT MD CONNECTED"
         );
         console.log(
           `🌐 Mode: ${settings.mode}`
@@ -1064,7 +1064,7 @@ async function startKINGBOT() {
             try {
               fs.rmSync(path.resolve(sessionPath), { recursive: true, force: true });
               fs.mkdirSync(path.resolve(sessionPath), { recursive: true });
-              setTimeout(() => startKINGBOT().catch(error => console.log("❌ Pairing retry failed:", error?.message || error)), 2500);
+              setTimeout(() => startQUEENBOT().catch(error => console.log("❌ Pairing retry failed:", error?.message || error)), 2500);
             } catch (error) {
               console.log("❌ Could not reset auth session:", error?.message || error);
             }
@@ -1095,7 +1095,7 @@ async function startKINGBOT() {
 
               try {
 
-                await startKINGBOT();
+                await startQUEENBOT();
 
               } catch (error) {
 
@@ -1169,14 +1169,14 @@ async function boot() {
 
 
   console.log(
-    "🧩 Loading KING BOT plugins..."
+    "🧩 Loading QUEEN BOT plugins..."
   );
 
 
   await loadPlugins();
 
 
-  await startKINGBOT();
+  await startQUEENBOT();
 
 }
 
@@ -1185,7 +1185,7 @@ boot().catch(
   error => {
 
     console.error(
-      "❌ KING BOT STARTUP FAILED:",
+      "❌ QUEEN BOT STARTUP FAILED:",
       error
     );
 
