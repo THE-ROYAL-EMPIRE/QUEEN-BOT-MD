@@ -144,7 +144,7 @@ registerCommand(
       sock,
       message,
 
-`♛ 🦁 *QUEEN BOT*
+`♛ 👑 *QUEEN BOT*
 
 ⚡ Version: ${config.VERSION}
 🟢 Status: Online
@@ -172,7 +172,7 @@ registerCommand(
     await reply(
       sock,
       message,
-      `♛ Queen Bot 🦁 v${config.VERSION}`
+      `♛ Queen Bot 👑 v${config.VERSION}`
     );
   }
 );
