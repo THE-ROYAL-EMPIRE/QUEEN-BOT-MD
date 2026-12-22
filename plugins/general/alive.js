@@ -2,9 +2,7 @@ import {
   registerCommand
 } from "../../lib/command.js";
 
-import {
-  reply
-} from "../../lib/message.js";
+import { reply, queenTiny } from "../../lib/message.js";
 
 import {
   config
@@ -30,11 +28,11 @@ registerCommand(
     const text =
 (settings.aliveText ||
 `╭─ ♛ ᑫᵘᵉᵉⁿ ᴮᵒᵗ ♛ ─╮
-┃ 🌸 version : ${config.VERSION}
-┃ 🎀 mode : ${settings.mode}
-┃ 🌺 auto status view : ${settings.autoViewStatus ? "ON" : "OFF"}
-┃ ♡ auto status react : ${settings.autoReactStatus ? "ON" : "OFF"}
-┃ 💌 status emoji : ${settings.statusEmoji}
+┃ 🌸 ${queenTiny("version")} : ${config.VERSION}
+┃ 🎀 ${queenTiny("mode")} : ${queenTiny(settings.mode)}
+┃ 🌺 ${queenTiny("auto status view")} : ${queenTiny(settings.autoViewStatus ? "on" : "off")}
+┃ ♡ ${queenTiny("auto status react")} : ${queenTiny(settings.autoReactStatus ? "on" : "off")}
+┃ 💌 ${queenTiny("status emoji")} : ${queenTiny(settings.statusEmoji)}
 ╰━━━━━━━━━━━━╯
 ❝ ᵃ ᵠᵘᵉᵉⁿ ᵐᵒᵛᵉˢ ʷⁱᵗʰ ᵍʳᵃᶜᵉ. ❞ 🌹`)
 
