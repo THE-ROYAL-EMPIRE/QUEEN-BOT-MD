@@ -22,7 +22,7 @@ import {
   isOwner,
   normalizeNumber,
   reply,
-  formatKingBotText
+  formatQueenBotText
 } from "./lib/message.js";
 
 import {
@@ -685,8 +685,8 @@ async function startQUEENBOT() {
     let outgoing = payload;
     if (payload && typeof payload === "object") {
       outgoing = { ...payload };
-      if (typeof outgoing.text === "string") outgoing.text = formatKingBotText(outgoing.text);
-      if (typeof outgoing.caption === "string") outgoing.caption = formatKingBotText(outgoing.caption);
+      if (typeof outgoing.text === "string") outgoing.text = formatQueenBotText(outgoing.text);
+      if (typeof outgoing.caption === "string") outgoing.caption = formatQueenBotText(outgoing.caption);
     }
     const result = await originalSendMessage(jid, outgoing, options);
     try { const bodyText = outgoing?.text || outgoing?.caption || ""; if (jid?.endsWith("@s.whatsapp.net") && result?.key?.id) recordChatMessage({ jid, direction: "sent", timestamp: Date.now(), id: result.key.id, text: bodyText }); }
