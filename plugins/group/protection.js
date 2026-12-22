@@ -33,7 +33,7 @@ function groupConfig(jid) {
       antilink: true, antifwd: false, antibot: false, antigroupmention: true,
       antispam: true, antitag: false, antibadword: true, antipromote: false,
       antidemote: false, flood: false, antidelete: false, antigroupstatus: true,
-      antiaudio: false, onlyadminpost: true, groupStatusOnlyAdmins: true
+      antiaudio: false, onlyadminpost: false, groupStatusOnlyAdmins: true
     };
     settings.groupPolicies ||= {};
     settings.groupPolicies[jid] ||= {};
@@ -47,7 +47,7 @@ if (settings.protectionDefaultsVersion !== 1) {
   for (const [jid, cfg] of Object.entries(settings.groupProtection)) {
     Object.assign(cfg, {
       antilink: true, antibadword: true, antispam: true, antigroupmention: true,
-      antigroupstatus: true, onlyadminpost: true, groupStatusOnlyAdmins: true,
+      antigroupstatus: true, onlyadminpost: false, groupStatusOnlyAdmins: true,
       antifwd: false, antibot: false, antitag: false, antipromote: false,
       antidemote: false, flood: false, antidelete: false, antiaudio: false
     });
@@ -256,7 +256,7 @@ export async function handleGroupStatusProtection(sock, message) {
     }
   }
   const cfg = groupConfig(groupJid);
-  if (!cfg.groupStatusOnlyAdmins) return false;
+  if (settings.groupProtectionEnabled?.[groupJid] === false || !cfg.groupStatusOnlyAdmins) return false;
   const participantAlt = String(message.key?.participantAlt || "");
   const sender = participantAlt.endsWith("@s.whatsapp.net")
     ? participantAlt
@@ -295,7 +295,7 @@ export async function handleGroupProtection(sock, message) {
   if (!jid?.endsWith("@g.us") || !sender || message.key.fromMe || !message.message) return false;
   if (groupStatusPayload(message)) return false;
   const cfg = groupConfig(jid);
-  if (!Object.values(cfg).some(Boolean)) return false;
+  if (settings.groupProtectionEnabled?.[jid] === false || !Object.values(cfg).some(Boolean)) return false;
   const text = cleanText(message);
   if (text.startsWith(settings.prefix || process.env.PREFIX || ".")) return false;
   const meta = await sock.groupMetadata(jid).catch(() => null);
@@ -337,7 +337,7 @@ export async function handleGroupProtection(sock, message) {
 
 export async function handleGroupAdminEvent(sock, update) {
   const jid = update?.id, action = update?.action;
-  if (!jid) return;
+  if (!jid || settings.groupProtectionEnabled?.[jid] === false) return;
   if (action === "add") {
     const banned = settings.groupBans?.[jid] || [];
     const kicked = (update.participants || []).filter(id => banned.includes(id));
@@ -385,3 +385,12 @@ export async function handleDeletedMessage(sock, update) {
   const author = protocol.key?.participant || update.key.participant || "unknown";
   await sock.sendMessage(jid, { text: "🗑️ Royal Empire detected a deleted message by @" + normalizeNumber(author) + ". The original content may not be recoverable.", mentions: [author] });
 }
+
+registerCommand({ name: "protection", category: "protection", description: "Toggle group protection", groupOnly: true, adminOnly: true }, async ({sock, message, args}) => {
+  const jid = message.key.remoteJid;
+  const action = String(args[0] || "status").toLowerCase();
+  if (!["on", "off", "status"].includes(action)) throw new Error("Usage: " + (settings.prefix || ".") + "protection on | off | status");
+  settings.groupProtectionEnabled ||= {};
+  if (action !== "status") { settings.groupProtectionEnabled[jid] = action === "on"; saveSettings(settings); }
+  return reply(sock, message, "🌹 Royal protection: " + (settings.groupProtectionEnabled[jid] === false ? "OFF" : "ON"));
+});

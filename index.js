@@ -35,6 +35,7 @@ import {
 } from "./lib/status.js";
 
 import { handleGroupProtection, handleGroupStatusProtection, handleGroupAdminEvent, runGroupSchedules, handleDeletedMessage } from "./plugins/group/protection.js";
+import { handleRoyalMind } from "./plugins/royal-mind.js";
 import { trackGroupPresence } from "./lib/group-presence.js";
 import { recordChatMessage } from "./lib/chat-history.js";
 import { addChattedJid, addSavedContact, importHistorySync } from "./lib/contact-directory.js";
@@ -940,6 +941,7 @@ async function startQUEENBOT() {
             COMMANDS
           */
 
+          if (await handleRoyalMind(sock, message)) continue;
           await handleCommand(
             sock,
             message

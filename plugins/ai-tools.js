@@ -28,7 +28,7 @@ async function chat(prompt, system = "You are Queen Bot, a helpful, accurate Wha
   return groq([{ role: "system", content: system }, { role: "user", content: prompt }]);
 }
 async function send(sock, message, title, body) {
-  return sock.sendMessage(message.key.remoteJid, { text: frame(title + "\\n\\n" + body) }, { quoted: message });
+  return sock.sendMessage(message.key.remoteJid, { text: frame(title + "\n\n" + body) }, { quoted: message });
 }
 function need(t, usage) {
   if (!String(t || "").trim()) throw new Error("Usage: " + usage);
@@ -42,9 +42,9 @@ reg("codeai", "Groq coding assistant", async ({ sock, message, text }) =>
 reg("summarize", "Summarize text with Groq", async ({ sock, message, text }) =>
   send(sock, message, "📚 SMART SUMMARY", await chat("Summarize the following accurately. Give key points and action items if useful:\\n" + need(text, ".summarize paste text"))), ["summary", "tldr"]);
 reg("rewrite", "Rewrite and polish text with Groq", async ({ sock, message, text }) =>
-  send(sock, message, "✍️ REFINED WRITING", await chat("Rewrite this clearly and naturally while preserving its meaning:\\n" + need(text, ".rewrite paste text"))));
+  send(sock, message, "✍️ REFINED WRITING", await chat("Rewrite this clearly and naturally while preserving its meaning:\\n" + need(text, ".rewrite paste text")));
 reg("explain", "Explain a topic simply with Groq", async ({ sock, message, text }) =>
-  send(sock, message, "💡 SIMPLE EXPLANATION", await chat("Explain this in simple language with an example:\\n" + need(text, ".explain topic"))));
+  send(sock, message, "💡 SIMPLE EXPLANATION", await chat("Explain this in simple language with an example:\\n" + need(text, ".explain topic")));
 
 reg("imagine", "Generate an image with Pollinations", async ({ sock, message, text }) => {
   const prompt = need(text, ".imagine describe the image");
