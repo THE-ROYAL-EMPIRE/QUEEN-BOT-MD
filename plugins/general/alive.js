@@ -29,16 +29,14 @@ registerCommand(
 
     const text =
 (settings.aliveText ||
-`Hey beautiful souls, your Queen is online and glowing. 🩷🎀
-
-💗 Version: ${config.VERSION}
-🎀 Mode: ${settings.mode}
-
-🌸 Auto Status View: ${settings.autoViewStatus ? "ON" : "OFF"}
-💞 Auto Status React: ${settings.autoReactStatus ? "ON" : "OFF"}
-🩷 Status Emoji: ${settings.statusEmoji}
-
-> “Sweet words, pretty vibes, and firm rules. Respect is always queen-worthy.” 💕🌸`)
+`╭─ ♛ ᑫᵘᵉᵉⁿ ᴮᵒᵗ ♛ ─╮
+┃ 🌸 version : ${config.VERSION}
+┃ 🎀 mode : ${settings.mode}
+┃ 🌺 auto status view : ${settings.autoViewStatus ? "ON" : "OFF"}
+┃ ♡ auto status react : ${settings.autoReactStatus ? "ON" : "OFF"}
+┃ 💌 status emoji : ${settings.statusEmoji}
+╰━━━━━━━━━━━━╯
+❝ ᵃ ᵠᵘᵉᵉⁿ ᵐᵒᵛᵉˢ ʷⁱᵗʰ ᵍʳᵃᶜᵉ. ❞ 🌹`)
 
     if (settings.aliveImage) {
       await sock.sendMessage(
