@@ -232,7 +232,7 @@ registerCommand(
       sock,
       message,
 
-`💚 *KING BOT HEALTH*
+`💚 *QUEEN BOT HEALTH*
 
 WhatsApp: ${sock.user ? "CONNECTED ✅" : "DISCONNECTED ❌"}
 Runtime: ${uptime()}
