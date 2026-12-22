@@ -1,3 +1,4 @@
+import { queenTiny } from "../../lib/message.js";
 import { registerCommand } from "../../lib/command.js";
 import { generateWAMessageFromContent, proto } from "@whiskeysockets/baileys";
 import { reply, getText, normalizeNumber, unwrapMessage } from "../../lib/message.js";
@@ -275,12 +276,15 @@ export async function handleGroupStatusProtection(sock, message) {
   saveSettings(settings);
   const mention = "@" + normalizeNumber(sender);
   const lines = [
-    "🚨 𝐐𝐔𝐄𝐄𝐍'𝐒 𝐆𝐑𝐎𝐔𝐏 𝐑𝐔𝐋𝐄𝐒 🚨",
-    mention + ": Only admins may post Group Status updates. Don't test my patience.",
-    "🗑️ Group Status post " + (revoked ? "was revoked for everyone." : "could not be revoked. Make QUEEN BOT a group admin and ensure Group Status support is active."),
-    "⚠️ Warning: " + count + "/" + limit
+    "ᵃˡᵉʳᵗ, " + mention + "! ⚠️",
+    "╭─ ♛ ᵃⁿᵗⁱ⁻ᵍʳᵒᵘᵖ ˢᵗᵃᵗᵘˢ ♛ ─╮",
+    "┃ ⚠️ ᵒᶠᶠᵉⁿˢᵉ : ᵍʳᵒᵘᵖ ˢᵗᵃᵗᵘˢ",
+    "┃ 💗 ʷᵃʳⁿⁱⁿᵍ : " + count + "/" + limit,
+    "╰━━━━━━━━━━━━━━━━━━━━╯",
+    "🧏 " + mention + ", " + queenTiny("only admins may post group status. Do not test my patience!") + " 😡",
+    queenTiny("❝ my rules are absolute. ❞") + " 👑🌹"
   ];
-  if (count >= limit) lines.push(kicked ? "⛔ You have been removed from the group for repeated Group Status posting." : "⛔ Kick failed. QUEEN BOT must be a group admin.");
+  if (count >= limit) lines.push(queenTiny(kicked ? "⛔ removed from the group." : "⛔ removal failed; queen bot must be an admin."));
   await sock.sendMessage(groupJid, { text: lines.join("\n"), mentions: [sender] });
   return true;
 }
@@ -311,13 +315,22 @@ export async function handleGroupProtection(sock, message) {
   }
   saveSettings(settings);
   const mention = "@" + normalizeNumber(sender);
+  const limit = Math.max(1, Number(policy.warnings) || 3);
+  const title = policyKey === "antilink" ? "anti-link protection" : policyKey;
+  const offense = policyKey === "antilink" ? "unauthorized link" : description;
+  const warning = policyKey === "antilink"
+    ? "do not test my patience! I will not tolerate this disrespect."
+    : "stop " + description + "! Do not test my patience.";
   const lines = [
-    "🚨 𝐐𝐔𝐄𝐄𝐍'𝐒 𝐑𝐔𝐋𝐄𝐒 • 𝐁𝐄𝐇𝐀𝐕𝐄 🚨",
-    mention + ": Darling, stop " + description + ".",
-    "🗑️ Message " + (deleted ? "removed." : "could not be removed; make QUEEN BOT a group admin.") ,
-    "⚠️ Warning: " + count + "/" + (Math.max(1, Number(policy.warnings) || 3))
+    "ᵃˡᵉʳᵗ, " + mention + "! ⚠️",
+    "╭─ ♛ " + queenTiny(title) + " ♛ ─╮",
+    "┃ ⚠️ " + queenTiny("offense : " + offense),
+    "┃ 💗 " + queenTiny("warning : ") + count + "/" + limit,
+    "╰━━━━━━━━━━━━━━━━━━━━╯",
+    "🧏 " + mention + ", " + queenTiny(warning) + " 😡",
+    "❝ ᴹʸ ʳᵘˡᵉˢ ᵃʳᵉ ᵃᵇˢᵒˡᵘᵗᵉ. ❞ 👑🌹"
   ];
-  if (count >= Math.max(1, Number(policy.warnings) || 3)) lines.push(kicked ? "⛔ You have been removed from the group after repeated violations." : "⛔ Removal failed. QUEEN BOT must be a group admin.");
+  if (count >= limit) lines.push(queenTiny(kicked ? "⛔ removed from the group." : "⛔ removal failed; queen bot must be an admin."));
   await sock.sendMessage(jid, { text: lines.join("\n"), mentions: [sender] });
   return true;
 }
