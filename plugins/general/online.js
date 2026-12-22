@@ -15,7 +15,7 @@ registerCommand(
   {
     name: "online",
     category: "general",
-    description: "Check if KING BOT is online"
+    description: "Check if QUEEN BOT is online"
   },
 
   async ({
@@ -37,7 +37,7 @@ ${connected ? "✅ ONLINE" : "❌ OFFLINE"}
 
 📡 WhatsApp: ${connected ? "Connected" : "Disconnected"}
 ⚡ Status: Running
-🪼 KING BOT MD`
+🪼 QUEEN BOT MD`
     );
   }
 );
