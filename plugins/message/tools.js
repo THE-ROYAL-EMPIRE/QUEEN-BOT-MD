@@ -227,7 +227,7 @@ registerCommand(
       return reply(
         sock,
         message,
-        "❌ Reply to a KING BOT message."
+        "❌ Reply to a QUEEN BOT message."
       );
     }
 
