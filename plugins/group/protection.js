@@ -328,9 +328,9 @@ export async function handleGroupProtection(sock, message) {
     "┃ 💗 " + queenTiny("warning : ") + count + "/" + limit,
     "╰━━━━━━━━━━━━━━━━━━━━╯",
     "🧏 " + mention + ", " + queenTiny(warning) + " 😡",
-    "❝ ᴹʸ ʳᵘˡᵉˢ ᵃʳᵉ ᵃᵇˢᵒˡᵘᵗᵉ. ❞ 👑🌹"
   ];
   if (count >= limit) lines.push(queenTiny(kicked ? "⛔ removed from the group." : "⛔ removal failed; queen bot must be an admin."));
+  lines.push("❝ ᴹʸ ʳᵘˡᵉˢ ᵃʳᵉ ᵃᵇˢᵒˡᵘᵗᵉ. ❞ 👑🌹");
   await sock.sendMessage(jid, { text: lines.join("\n"), mentions: [sender] });
   return true;
 }
