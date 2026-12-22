@@ -6,12 +6,12 @@ registerCommand(
   {
     name: "owner",
     category: "general",
-    description: "Show the official King Bot owner"
+    description: "Show the official Queen Bot owner"
   },
   async ({ sock, message }) => {
     const ownerNumber = String(config.OWNER_NUMBER || "2347053098253").replace(/[^0-9]/g, "");
 
-    const text = `♛ 𝐑𝐎𝐘𝐀𝐋 𝐎𝐖𝐍𝐄𝐑 👑\n\nName: King Bot Owner\nWhatsApp: +${ownerNumber}\nStatus: Official Owner`;
+    const text = `♛ 𝐑𝐎𝐘𝐀𝐋 𝐎𝐖𝐍𝐄𝐑 👑\n\nName: Queen Bot Owner\nWhatsApp: +${ownerNumber}\nStatus: Official Owner`;
 
     await reply(sock, message, text);
   }
