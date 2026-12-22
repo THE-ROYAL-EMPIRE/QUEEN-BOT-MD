@@ -8,7 +8,7 @@ function load(){try{return JSON.parse(readFileSync(file,"utf8"));}catch{return {
 function save(db){mkdirSync(config.DATA_PATH,{recursive:true});writeFileSync(file,JSON.stringify(db,null,2));}
 function id(message){return message.key.participant||message.key.remoteJid;}
 function user(db,message){const k=id(message);return db[k]||(db[k]={balance:250,bank:0,xp:0,level:1,lastDaily:0,inventory:[],lastWork:0});}
-const frame=s=>"╭━━〔 ♛ 𝐊𝐈𝐍𝐆 𝐁𝐎𝐓 🦁 〕━━╮\n"+s+"\n\n♜ 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 ⚜️\n╰━━━━━━━━━━━━━━━━━━╯";
+const frame=s=>"╭━━〔 ♛ ᑫᵘᵉᵉⁿ ᴮᵒᵗ 🦁 〕━━╮\n"+s+"\n\n♜ 𝐑𝐎𝐘𝐀𝐋 𝐄𝐌𝐏𝐈𝐑𝐄 ⚜️\n╰━━━━━━━━━━━━━━━━━━╯";
 async function send(sock,message,s){return sock.sendMessage(message.key.remoteJid,{text:frame(s)},{quoted:message});}
 function reg(name,aliases,fn){registerCommand({name,aliases,category:"economy",description:"Royal Empire economy system"},fn);}
 reg("economy",[],async({sock,message})=>send(sock,message,"🏦 ROYAL ECONOMY\nEarn coins, work, trade, level up and build your royal fortune.\n\nCommands: .daily .work .bal .deposit .withdraw .give .rob .gamble .shop .buy .inv .crime .hunt .fish .mine .level .bail"));
