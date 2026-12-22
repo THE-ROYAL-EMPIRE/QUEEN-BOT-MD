@@ -140,11 +140,11 @@ register("mathans", [], "Submit your math answer", async ({ sock, message, args 
   if(Number(args[0])===g.answer){sessions.delete(chatId(message));send(sock,message,frame("𝐌𝐀𝐓𝐇 𝐌𝐀𝐒𝐓𝐄𝐑 👑","┃ Correct answer!"));}else send(sock,message,frame("𝐖𝐑𝐎𝐍𝐆 𝐀𝐍𝐒𝐖𝐄𝐑 🤔","┃ Try again with .mathans"));
 });
 
-register("rps", ["rpsgame"], "Play rock paper scissors against King Bot", async ({ sock, message, args }) => {
+register("rps", ["rpsgame"], "Play rock paper scissors against Queen Bot", async ({ sock, message, args }) => {
   const user=normalize(args[0]); const choices=["rock","paper","scissors"]; const emoji={rock:"🪨",paper:"📄",scissors:"✂️"};
   if(!choices.includes(user))return send(sock,message,frame("𝐑𝐎𝐂𝐊 • 𝐏𝐀𝐏𝐄𝐑 • 𝐒𝐂𝐈𝐒𝐒𝐎𝐑𝐒 🎮","┃ ♛ .rps rock\n┃ ♛ .rps paper\n┃ ♛ .rps scissors"));
-  const bot=pick(choices); const result=user===bot?"Draw 🤝":(user==="rock"&&bot==="scissors"||user==="paper"&&bot==="rock"||user==="scissors"&&bot==="paper")?"You win 👑":"King Bot wins ♛";
-  send(sock,message,frame("𝐑𝐏𝐒 𝐀𝐑𝐄𝐍𝐀 ⚔️",`┃ You: ${emoji[user]} ${user}\n┃ King Bot: ${emoji[bot]} ${bot}\n┃\n┃ ${result}\n┃ ♛ .rps rock/paper/scissors`));
+  const bot=pick(choices); const result=user===bot?"Draw 🤝":(user==="rock"&&bot==="scissors"||user==="paper"&&bot==="rock"||user==="scissors"&&bot==="paper")?"You win 👑":"Queen Bot wins ♛";
+  send(sock,message,frame("𝐑𝐏𝐒 𝐀𝐑𝐄𝐍𝐀 ⚔️",`┃ You: ${emoji[user]} ${user}\n┃ Queen Bot: ${emoji[bot]} ${bot}\n┃\n┃ ${result}\n┃ ♛ .rps rock/paper/scissors`));
 });
 register("dice", [], "Roll a six-sided dice", async ({ sock, message }) => send(sock,message,frame("𝐑𝐎𝐘𝐀𝐋 𝐃𝐈𝐂𝐄 🎲",`┃ You rolled: ${["⚀","⚁","⚂","⚃","⚄","⚅"][Math.floor(Math.random()*6)]}\n┃ Try again: .dice`)));
 register("coinflip", [], "Flip a coin", async ({ sock, message, args }) => {
