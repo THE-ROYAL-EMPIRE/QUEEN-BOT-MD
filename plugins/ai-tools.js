@@ -40,11 +40,11 @@ reg("ask", "Ask Queen Bot AI using Groq", async ({ sock, message, text }) =>
 reg("codeai", "Groq coding assistant", async ({ sock, message, text }) =>
   send(sock, message, "💻 CODE INTELLIGENCE", await chat(need(text, ".codeai describe your coding task"), "You are a senior software engineer. Give correct, secure, runnable code with a brief explanation. Ask for missing requirements only when essential.")), ["codegen"]);
 reg("summarize", "Summarize text with Groq", async ({ sock, message, text }) =>
-  send(sock, message, "📚 SMART SUMMARY", await chat("Summarize the following accurately. Give key points and action items if useful:\\n" + need(text, ".summarize paste text"))), ["summary", "tldr"]);
+  send(sock, message, "📚 SMART SUMMARY", await chat("Summarize the following accurately. Give key points and action items if useful:\n" + need(text, ".summarize paste text"))), ["summary", "tldr"]);
 reg("rewrite", "Rewrite and polish text with Groq", async ({ sock, message, text }) =>
-  send(sock, message, "✍️ REFINED WRITING", await chat("Rewrite this clearly and naturally while preserving its meaning:\\n" + need(text, ".rewrite paste text")));
+  send(sock, message, "✍️ REFINED WRITING", await chat("Rewrite this clearly and naturally while preserving its meaning:\n" + need(text, ".rewrite paste text"))));
 reg("explain", "Explain a topic simply with Groq", async ({ sock, message, text }) =>
-  send(sock, message, "💡 SIMPLE EXPLANATION", await chat("Explain this in simple language with an example:\\n" + need(text, ".explain topic")));
+  send(sock, message, "💡 SIMPLE EXPLANATION", await chat("Explain this in simple language with an example:\n" + need(text, ".explain topic"))));
 
 reg("imagine", "Generate an image with Pollinations", async ({ sock, message, text }) => {
   const prompt = need(text, ".imagine describe the image");
@@ -67,7 +67,7 @@ reg("imagine", "Generate an image with Pollinations", async ({ sock, message, te
   return sock.sendMessage(message.key.remoteJid, {
     image: buffer,
     mimetype: type,
-    caption: frame("🎨 POLLINATIONS IMAGE GENERATED\\n" + prompt.slice(0, 500))
+    caption: frame("🎨 POLLINATIONS IMAGE GENERATED\n" + prompt.slice(0, 500))
   }, { quoted: message });
 }, ["imagine-ai", "imagine2", "sdimage", "aiimage", "aiimage2", "aigenimage", "flux", "fluxxmd", "pollinations", "genimage", "nanobananapro", "gen", "generate"]);
 
