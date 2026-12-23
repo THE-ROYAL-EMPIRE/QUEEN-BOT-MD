@@ -37,8 +37,7 @@ function menuText(message, sock, short = false) {
   const categoryOrder = ["general","owner","settings","protection","group","status","media","message","contact","sticker tools","image processing","ai","search","anime","audio","ephoto","interactive","games","economy","system","utility"];\n  for (const [cat, entries] of [...categories.entries()].sort(([a],[b]) => { const ai = categoryOrder.indexOf(a); const bi = categoryOrder.indexOf(b); return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.localeCompare(b); })) {
     const categoryName = ({ "image processing": "image processing", "sticker tools": "sticker tools" })[cat] || cat;\n    lines.push("╭─ ♛ "+queenTiny(categoryName)+" "+(icons[cat] || "🌷")+" ─╮");
     for (const cmd of entries.sort((a,b)=>a.name.localeCompare(b.name))) {
-      const aliases = (cmd.aliases || []).map(a=>prefix+a);
-      lines.push("┃ "+prefix+cmd.name+(aliases.length ? " / "+aliases.join(" / ") : ""));
+      lines.push("┃ "+queenTiny(prefix+cmd.name));
     }
     lines.push("╰━━━━━━━━━━━━╯");
   }
